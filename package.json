@@ -1,0 +1,21 @@
+{
+  "name": "ping",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Real-time chat: one-to-one and group rooms, live presence, message history.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "vite": "^5.4.2"
+  }
+}
