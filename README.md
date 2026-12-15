@@ -73,8 +73,8 @@ Two triggers keep the data honest: one creates a profile when an auth user signs
 
 1. Create a project at [supabase.com](https://supabase.com) (the free tier is enough).
 2. Open **SQL editor**, paste `supabase/schema.sql`, run it.
-3. In **Project settings -> API**, copy the project URL and the `anon` key.
-4. `cp .env.example .env` and fill both values in.
+3. In **Project settings -> API**, copy the project URL and the publishable key.
+4. Either put them in `src/lib/publicConfig.js`, or `cp .env.example .env` and set them there.
 5. Install and run:
 
 ```bash
@@ -84,7 +84,11 @@ npm run dev
 
 Sign up two accounts in two browser profiles, then message between them.
 
-Deploying is a Vite static build (`npm run build`) plus the same two environment variables set in your host.
+The Pages workflow builds and deploys on every push; a local `.env` overrides the committed config.
+
+## Credentials, honestly
+
+`src/lib/publicConfig.js` commits the project URL and the **publishable** key. That is deliberate: the publishable key ships to every browser anyway, and it can only do what the row-level security policies allow. The `secret` / `service_role` key is never used by this app and must never be committed — if it leaks, it bypasses every policy above.
 
 ## Tests
 
